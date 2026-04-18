@@ -1,0 +1,559 @@
+html, body {
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(120% 140% at 0% 0%, #132548 0%, #070d1a 58%, #050a14 100%);
+  color: #eef4ff;
+  font-family: "Segoe UI", Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+#react-entry-point > div > div {
+  height: 100vh;
+}
+
+._dash-app-content {
+  height: 100vh !important;
+  overflow: hidden !important;
+}
+
+.container-fluid {
+  padding: 0 !important;
+  height: 100vh !important;
+}
+
+.dashboard-wrap {
+  background: linear-gradient(165deg, rgba(21, 35, 64, 0.85), rgba(8, 14, 27, 0.92));
+  border: 1px solid rgba(93, 126, 180, 0.28);
+  border-radius: 10px;
+  padding: 8px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03), 0 14px 30px rgba(0, 0, 0, 0.28);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+}
+
+/* ===== FILTER BAR ===== */
+.filter-bar {
+  background: rgba(15, 26, 46, 0.86);
+  border: 1px solid rgba(88, 118, 170, 0.35);
+  border-radius: 10px;
+  padding: 4px 12px 8px;
+  flex-shrink: 0;
+}
+
+.label {
+  color: #c8d7f0;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 3px;
+  font-weight: 600;
+}
+
+/* === AGGRESSIVE DARK: everything in filter bar === */
+.filter-bar,
+.filter-bar *,
+.filter-bar .form-control,
+.filter-bar .form-control:hover,
+.filter-bar .form-control:focus,
+.filter-bar input,
+.filter-bar input:hover {
+   background-color: #0f1a2e !important;
+   color: #eef4ff !important;
+   border-color: rgba(84, 112, 164, 0.45) !important;
+}
+.filter-bar input:focus {
+   background-color: #0f1a2e !important;
+   color: #ffffff !important;
+   border-color: rgba(84, 112, 164, 0.45) !important;
+}
+
+/* Make range inputs transparent so slider track shows through */
+.filter-bar input[type="range"] {
+   background-color: transparent !important;
+   border: none !important;
+}
+
+.filter-bar input[type="number"],
+.filter-bar input[type="text"] {
+  border-radius: 6px !important;
+  font-size: 13px !important;
+  padding: 7px 10px !important;
+}
+
+.filter-bar .form-control:focus {
+  background-color: #0f1a2e !important;
+  color: #eef4ff !important;
+  border-color: #2f8df0 !important;
+  box-shadow: 0 0 0 2px rgba(47, 141, 240, 0.3) !important;
+}
+
+.filter-bar .form-control::placeholder,
+.filter-bar ::placeholder {
+  color: rgba(200, 215, 240, 0.45) !important;
+}
+
+/* === Range slider — ensure track is visible === */
+.filter-bar .rc-slider {
+   min-height: 46px !important;
+   height: 46px !important;
+   padding: 12px 6px 12px !important; /* Reduzi o padding para dar mais espaço ao trilho */
+   margin: 0 4px !important;
+   overflow: visible !important;
+   position: relative !important;
+   background-color: transparent !important; /* Garante que o fundo seja transparente */
+}
+
+/* Force track and rail to be thick and visible even against inline styles */
+.rc-slider .rc-slider-track,
+.rc-slider .rc-slider-rail {
+  height: 6px !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  min-height: 6px !important;
+}
+
+/* Handles (white circles) */
+.rc-slider-handle,
+.rc-slider-handle:hover,
+.rc-slider-handle:focus,
+.rc-slider-handle-dragging {
+  border: 3px solid #ffffff !important;
+  background-color: #ffffff !important;
+  width: 16px !important;
+  height: 16px !important;
+  margin-top: -6px !important;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.4) !important;
+  cursor: grab !important;
+  z-index: 3 !important;
+}
+
+.rc-slider-handle-dragging {
+  cursor: grabbing !important;
+}
+
+/* Rail — full unselected horizontal line */
+.rc-slider .rc-slider-rail {
+   background: #ffffff !important;
+   opacity: 1 !important;
+   height: 6px !important;
+   min-height: 6px !important;
+   border-radius: 4px !important;
+}
+
+/* Active track — selected range, bright white */
+.filter-bar .rc-slider .rc-slider-track {
+   background: #ffffff !important;
+   height: 8px !important; /* Um pouco mais alto que o rail para destacar */
+   min-height: 8px !important;
+   border-radius: 4px !important;
+   box-shadow: 0 0 10px rgba(255, 255, 255, 0.8) !important;
+   border: 1px solid rgba(255, 255, 255, 0.9) !important; /* Borda para definição extra */
+   margin-top: -1px !important; /* Centraliza visualmente com o rail */
+}
+
+/* Dot markers */
+.rc-slider-dot-active {
+  border-color: #ffffff !important;
+  background-color: #ffffff !important;
+}
+
+/* Mark labels */
+.rc-slider-mark-text {
+  color: #eef4ff !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+}
+
+/* Tooltip on hover */
+.rc-tooltip,
+.rc-tooltip-placement-top {
+  background-color: #1a2d4d !important;
+  border: 1px solid rgba(84, 112, 164, 0.45) !important;
+  border-radius: 6px !important;
+}
+
+.rc-tooltip-inner {
+  background-color: #1a2d4d !important;
+  color: #eef4ff !important;
+  font-size: 12px !important;
+  border: none !important;
+}
+
+/* === Date picker --- field === */
+.DateInput,
+.DateInput:hover,
+.DateInput_input,
+.DateInput_input:hover,
+.DateInput_input::placeholder,
+.DateRangePickerInput,
+.DateRangePickerInput:hover,
+.DateRangePickerInput__withBorder {
+  background-color: #0f1a2e !important;
+  color: #eef4ff !important;
+}
+
+.DateInput {
+  border: 1px solid rgba(84, 112, 164, 0.45) !important;
+  border-radius: 6px !important;
+  width: 48% !important;
+}
+
+.DateInput_input {
+  border: none !important;
+  font-size: 13px !important;
+  padding: 7px 6px !important;
+  background-color: transparent !important;
+}
+
+.DateInput_input::placeholder {
+  color: rgba(200, 215, 240, 0.40) !important;
+}
+
+.DateRangePickerInput_arrow,
+.DateRangePickerInput_arrow span {
+  color: #a7b7d6 !important;
+}
+
+/* === Date picker --- calendar popup === */
+.DateRangePicker_picker,
+.DateRangePicker_picker > * {
+  background-color: #101c31 !important;
+}
+
+.DateRangePicker_picker {
+  border: 1px solid rgba(84, 112, 164, 0.5) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6) !important;
+  overflow: hidden !important;
+}
+
+.DayPicker,
+.DayPicker * {
+  background-color: transparent !important;
+  color: #eef4ff !important;
+}
+
+.DayPicker_svg * {
+  fill: rgba(84, 112, 164, 0.5) !important;
+}
+
+.DayPickerNavigation_svg * {
+  fill: #eef4ff !important;
+  stroke: #eef4ff !important;
+}
+
+.DayPickerNavigation_button,
+.DayPickerNavigation_button:hover {
+  background-color: #0f1a2e !important;
+  border: 1px solid rgba(84, 112, 164, 0.4) !important;
+  border-radius: 4px !important;
+}
+
+.CalendarMonth_caption,
+.CalendarMonth_caption * {
+  color: #eef4ff !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+}
+
+.DayPicker_dayHeaders *,
+.DayPicker_weekHeader * {
+  color: #a7b7d6 !important;
+}
+
+.CalendarDay,
+.CalendarDay span {
+  background: #0d1828 !important;
+  border: 1px solid rgba(84, 112, 164, 0.25) !important;
+  color: #eef4ff !important;
+  font-size: 12px !important;
+}
+
+.CalendarDay__selected,
+.CalendarDay__selected span {
+  background: #2f8df0 !important;
+  border-color: #2f8df0 !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+}
+
+.CalendarDay__spanned_span,
+.CalendarDay__spanned_start_span,
+.CalendarDay__spanned_end_span {
+  background: rgba(47, 141, 240, 0.22) !important;
+  border-color: rgba(47, 141, 240, 0.22) !important;
+}
+
+.CalendarDay__blocked_out_of_range,
+.CalendarDay__blocked_out_of_range span {
+  background-color: #070d14 !important;
+  color: rgba(130, 155, 190, 0.22) !important;
+  cursor: not-allowed !important;
+}
+
+.CalendarDay__hover,
+.CalendarDay__hover span {
+  border-color: rgba(47, 141, 240, 0.5) !important;
+  background: rgba(47, 141, 240, 0.12) !important;
+  cursor: pointer !important;
+}
+
+/* === Dropdown --- react-select === */
+.feature-dropdown .Select-control,
+.feature-dropdown .Select-control:hover {
+  background-color: #0f1a2e !important;
+  border: 1px solid rgba(84, 112, 164, 0.45) !important;
+  border-radius: 6px !important;
+  color: #eef4ff !important;
+  font-size: 13px !important;
+}
+
+.feature-dropdown .Select-menu-outer,
+.feature-dropdown .Select-menu-outer .Select-menu,
+.feature-dropdown .Select-menu-outer .Select-menu-option {
+  background-color: #111e36 !important;
+  border-color: rgba(84, 112, 164, 0.45) !important;
+}
+
+.feature-dropdown .Select-option {
+  background-color: #111e36 !important;
+  color: #eef4ff !important;
+  font-size: 12px !important;
+}
+
+.feature-dropdown .Select-option:hover,
+.feature-dropdown .Select-option.is-focused {
+  background-color: rgba(47, 141, 240, 0.18) !important;
+}
+
+.feature-dropdown .Select-option.is-selected,
+.feature-dropdown .Select-option.is-selected.is-focused {
+  background-color: rgba(47, 141, 240, 0.35) !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+  border-left: 3px solid #2f8df0 !important;
+}
+
+.feature-dropdown .Select-value-label {
+  color: #eef4ff !important;
+}
+
+.feature-dropdown .Select-arrow-zone .Select-arrow {
+  border-top-color: #a7b7d6 !important;
+}
+
+/* Multi-select tags */
+.feature-dropdown .Select--multi .Select-value,
+.feature-dropdown .Select--multi .Select-value:hover {
+  background: #1a2d4d !important;
+  border: 1px solid rgba(84, 112, 164, 0.5) !important;
+  border-radius: 4px !important;
+  color: #eef4ff !important;
+}
+
+.feature-dropdown .Select--multi .Select-value-icon {
+  color: rgba(200, 215, 240, 0.7) !important;
+}
+
+.feature-dropdown .Select--multi .Select-value-icon:hover {
+  color: #ff4d53 !important;
+  background-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+.feature-dropdown input {
+  background-color: transparent !important;
+  color: #eef4ff !important;
+  border: none !important;
+}
+
+/* === Switch toggle === */
+.anomaly-toggle label {
+  color: #c8d7f0 !important;
+  font-size: 12px;
+}
+
+.anomaly-toggle .form-check-input {
+  background-color: #1a2d4d !important;
+  border-color: rgba(84, 112, 164, 0.45) !important;
+  width: 40px !important;
+  height: 20px !important;
+}
+
+.anomaly-toggle .form-check-input:checked {
+  background-color: #2f8df0 !important;
+  border-color: #2f8df0 !important;
+}
+
+.anomaly-toggle .form-check-input:focus {
+  box-shadow: 0 0 0 3px rgba(47, 141, 240, 0.25) !important;
+}
+
+/* ===== KPI ROW ===== */
+.kpi-row {
+  margin-bottom: 0;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.kpi-card {
+  background: linear-gradient(180deg, rgba(16, 29, 52, 0.98), rgba(9, 17, 33, 0.98));
+  border: 2px solid rgba(84, 112, 164, 0.55);
+  border-left-width: 4px;
+  border-radius: 8px;
+  height: 62px;
+  padding: 6px 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: box-shadow 0.2s;
+}
+
+.kpi-card:hover {
+  box-shadow: 0 0 22px rgba(47, 141, 240, 0.3) !important;
+}
+
+.kpi-card-warn {
+  border: 2px solid rgba(239, 79, 96, 0.7) !important;
+  border-left-width: 4px;
+}
+
+.kpi-title {
+  font-size: 10px;
+  color: #b0c4e0;
+  line-height: 1;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.kpi-value {
+  font-size: 28px;
+  color: #eef4ff;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.kpi-card-warn .kpi-value {
+  color: #ff6b6f;
+}
+
+.kpi-card[style*="card_green"] .kpi-value {
+  color: #3fca7a;
+}
+
+/* ===== CHART ROWS ===== */
+.chart-row {
+  flex: 1 !important;
+  min-height: 0 !important;
+  margin-bottom: 0 !important;
+  margin-left: -5px;
+  margin-right: -5px;
+}
+
+.chart-row .col {
+  display: flex;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+.chart-panel {
+  height: 100%;
+  min-height: 0;
+  background: linear-gradient(180deg, rgba(16, 28, 50, 0.96), rgba(9, 16, 31, 0.96));
+  border: 1px solid rgba(84, 112, 164, 0.35);
+  border-radius: 9px;
+  padding: 2px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+  position: relative;
+}
+
+/* ===== CHART MENU (three-dots) ===== */
+.chart-menu-wrapper {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  z-index: 100;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.chart-panel:hover .chart-menu-wrapper {
+  opacity: 1;
+}
+
+.chart-menu-btn {
+  color: #a7b7d6;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 1px 4px;
+  border-radius: 4px;
+  transition: background-color 0.1s ease, color 0.1s ease;
+  user-select: none;
+  letter-spacing: 2px;
+}
+
+.chart-menu-btn:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #eef4ff;
+}
+
+.chart-menu-dropdown {
+  display: none;
+  position: absolute;
+  top: 28px;
+  right: 0;
+  background: #101c31 !important;
+  border: 1px solid rgba(84, 112, 164, 0.5) !important;
+  border-radius: 8px !important;
+  min-width: 150px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5) !important;
+  overflow: hidden;
+  z-index: 200;
+}
+
+.chart-menu-dropdown.open {
+  display: block;
+}
+
+.chart-menu-item {
+  padding: 8px 14px !important;
+  color: #c8d7f0 !important;
+  font-size: 12px !important;
+  cursor: pointer !important;
+  transition: background-color 0.1s ease, color 0.1s ease;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.chart-menu-item:hover {
+  background-color: rgba(47, 141, 240, 0.15) !important;
+  color: #eef4ff !important;
+}
+
+.chart-menu-item:active {
+  background-color: rgba(47, 141, 240, 0.25) !important;
+}
+
+/* ===== BOOTSTRAP OVERRIDES ===== */
+.col {
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+.row {
+  margin-left: -5px;
+  margin-right: -5px;
+}
+
+.dash-spinner,
+._dash-loading {
+  color: #eef4ff !important;
+}
